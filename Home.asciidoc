@@ -1,0 +1,111 @@
+#include <cstdlib>
+//#include <adjustment.cpp>
+#include <iostream>
+#include <ctime>
+#include <string>
+#include <math.h>
+#include <iomanip>
+#include <sstream>
+
+
+
+struct Matrix {
+  long double el[2][2];
+};
+
+
+
+int RandomInt(int min,int max) {
+  int x;
+  x = min + std::rand()/((RAND_MAX + 1u)/(max-min));
+  return x;
+}
+
+
+
+int TestInt(int min,int max) {
+			std::cout<<RandomInt(min,max);
+}
+
+
+
+void FillZero(double*mas,int len)  // функция заполняет массив нулями
+{
+	for (int i = 0;i<len;i++) {
+		mas[i] = 0;
+	}
+}
+
+
+
+void Print(double*mas,int len) //функция распечатывает массив вещественных чисел
+{
+	for (int i = 0;i<len;i++) {
+		std::cout<<"Number "<<i<<" = "<<mas[i]<<"\n";
+	}
+}
+
+
+
+void CountSum(double*mas,int len,int&sum) //функция считает сумму всех элементов вещественного массива
+{ 
+	for (int i = 0;i<len;i++) {
+		sum+=mas[i];
+	}
+}
+
+		
+
+
+double GetDouble(int min,int max) {
+			double num = RandomInt(min,max);
+			double numEnd = num/(abs(max))+abs(RandomInt(min,max));
+			
+			return numEnd;
+}
+					
+
+
+double TestDoubleInterval(int min,int max) {
+			double num = GetDouble(min,max);
+			if ((num < min)||(num>max)) {
+				std::cout<<"Number "<< num << " is out of interval ("<< min <<", "<< max <<") "<<"\n";
+			} else 
+				std::cout<<"Everything is okay "<< num<<"\n";
+}
+
+
+
+
+double TestDouble1() {
+			std::cout<<GetDouble(-2, 0);
+}
+int main() 
+{		
+		Matrix mat;
+    int x,k,n,counter,a,sum,b;
+    int min,max;
+    std::srand(std::time(nullptr)); 
+		/*std::cout << "Длина числа - ";
+    std::cin >> k;
+		std::cout<<"Минимум - ";
+		std::cin>>min;
+		std::cout<<"Максимум - ";
+		std::cin>>max;
+		//TestDoubleInterval(min,max);*/
+		TestDouble1();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
